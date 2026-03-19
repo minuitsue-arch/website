@@ -1,0 +1,79 @@
+:root {
+    --MyRed: #ff0000b3;
+    --MyOra: #ffa600b3;
+    --MyYel: #ffff00b3;
+    --MyGre: #008000b3;
+    --MyBlu: #0000ffb3;
+    --MyInd: #4b0082b3;
+    --MyPur: #800080b3;
+    --MyDar: #333333b3;
+    --MyPal: #ffffffb3;
+    --MyLig: #c0c0c0b3;
+    --My369: #336699b3;
+}
+
+.MyRed {
+    background-color: var(--MyRed);
+    color: var(--MyRed);
+    border: var(--MyRed);
+}
+
+.MyOra {
+    background-color: var(--MyOra);
+    color: var(--MyOra);
+    border: var(--MyOra);
+}
+
+.MyYel {
+    background-color: var(--MyYel);
+    color: var(--MyYel);
+    border: var(--MyYel);
+}
+
+.MyGre {
+    background-color: var(--MyGre);
+    color: var(--MyGre);
+    border: var(--MyGre);
+}
+
+.MyBlu {
+    background-color: var(--MyBlu);
+    color: var(--MyBlu);
+    border: var(--MyBlu);
+}
+
+.MyInd {
+    background-color: var(--MyInd);
+    color: var(--MyInd);
+    border: var(--MyInd);
+}
+
+.MyPur {
+    background-color: var(--MyPur);
+    color: var(--MyPur);
+    border: var(--MyPur);
+}
+
+.MyDar {
+    background-color: var(--MyDar);
+    color: var(--MyDar);
+    border: var(--MyDar);
+}
+
+.MyPal {
+    background-color: var(--MyPal);
+    color: var(--MyPal);
+    border: var(--MyPal);
+}
+
+.MyLig {
+    background-color: var(--MyLig);
+    color: var(--MyLig);
+    border: var(--MyLig);
+}
+
+.My369 {
+    background-color: var(--My369);
+    color: var(--My369);
+    border: var(--My369);
+}

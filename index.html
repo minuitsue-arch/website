@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-hant-tw">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="MyColor.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <title>Minuit Sue 蘇子夜的個人網站</title>
+    <style>
+        html {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            color: #333;
+        }
+
+        .text-bg {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+        }
+
+        .bg-cover {
+            background-size: cover;
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- section 1 社群LOGO引用 by icon-->
+    <section id="sec01" class="My369">
+        <div class="container text-end">
+            <a href="https://www.facebook.com/rine1982"><i class="bi bi-facebook text-light"></i></a>
+            <a href="https://www.youtube.com/@Rine1982"><i class="bi bi-youtube text-light"></i></a>
+            <a href="https://www.threads.com/@rine1982"><i class="bi bi-threads text-light"></i></a>
+            <a href="https://www.instagram.com/rine1982"><i class="bi bi-instagram text-light"></i></a>
+            <a href="https://x.com/rine1982"><i class="bi bi-twitter-x text-light"></i></a>
+        </div>
+    </section>
+
+    <!-- section 2 navbar-->
+    <section id="sec02" style="background-color: #33669950 ;">
+        <nav class="navbar navbar-expand-md" style="background-color: #33669950;">
+            <div class="container-fluid">
+                <a class="navbar-brand text-light" href="index.html" title="蘇子夜">Minuit Sue</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="#About" title="關於我">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="blog.html" title="部落格">Blog</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#content" title="聯繫我">Content</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Design
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="minuitbooks.com">子夜書居｜讀書會</a></li>
+                                <li><a class="dropdown-item" href="kekkou.tw">結構工作室｜居家整理</a></li>
+                                <li><a class="dropdown-item" href="fonelle.shop">楓奈爾嚴選｜保健&生活</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">網站設計</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex ms-auto" role="search">
+                        <a href="#" class="btn me-2 btn-outline-secondary" data-bs-toggle="modal"
+                            data-bs-target="#loginModal" id="s20_login_btn">登入</a>
+                        <a href="#" class="btn" style="background-color: #33669950;" data-bs-toggle="modal"
+                            data-bs-target="#registerModal" id="s20_register_btn">註冊</a>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </section>
+    <!-- loginModal 2-1 登入按鈕設定 -->
+    <div class="modal fade" id="loginModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header text-bg-info">
+                    <h1 class="modal-title fs5" id="exampleModalLabel">會員登入</h1>
+                    <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="login_username" class="form-label">帳號</label>
+                        <input type="text" class="form-control" placeholder="請輸入帳號！
+                        " id="login_username" name="login_username">
+                    </div>
+                    <div class="mb-3">
+                        <label for="login_password" class="form-label">密碼</label>
+                        <input type="text" class="form-control" placeholder="請輸入密碼！
+                        " id="login_password" name="login_password">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="#" class="me-auto" data-bs-toggle="modal" data-bs-target="#registerModal">沒有帳號，請點選註冊！</a>
+                    <button type="button" class="btn btn-outline-info" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-info" id="login_btn">登入</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- registerModal 2-2 註冊按鈕設定 -->
+    <div class="modal fade" id="registerModal">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header text-bg-primary">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row modal_line">
+                        <div class="col-6">
+                            <h3>會員守則</h3>
+                            <p>【子夜書居 ✕ 結構工作室 會員您好】</p>
+                            <p>誠摯歡迎妳。在此我們共學成長，請秉持尊重與同理進行交流；維護閱讀空間與邏輯討論的秩序。讓我們在理性的結構中，安放感性的靈魂，共同守護這片簡潔、純粹的斜槓實踐地。
+                            </p>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input">
+                                <label class="form-check-label">遵守</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">帳號</label>
+                                <input type="text" class="form-control" placeholder="請輸入5~8字帳號！" id="username"
+                                    name="username">
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">密碼</label>
+                                <input type="text" class="form-control" placeholder="請輸入8~12字密碼！" id="password"
+                                    name="password">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <a href="#" class="me-suto" data-bs-toggle="modal" data-bs-target="#loginModal">已有帳號，請點選登入！</a>
+            <button type="button" class="btn btn-ptext-bg-primary" id="reg_btn">註冊</button>
+        </div>
+    </div>
+
+    <!-- section 3 幻燈片輪播 carousel -->
+    <section id="sec03">
+        <div class="carousel slide carousel-fade" id="carouselExampleIndicators" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                    aria-current="true" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                    aria-current="true" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="2000">
+                    <img src="https://picsum.photos/id/10/1200/800" alt="" class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block text-bg">
+                        <h5>靈魂的棲息：子夜書居</h5>
+                        <p>文字是我的引路人，讀書會是我們共鳴的場域。我致力於在深夜裡，為靈魂尋找一個可以安頓、對話的知識棲所。</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="2000">
+                    <img src="https://picsum.photos/id/18/1200/800" alt="" class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block text-bg">
+                        <h5>空間的理療：結構工作室</h5>
+                        <p>生活不該被雜物佔據。身為整理師，我透過結構化思維梳理物理混亂，幫助人重拾清爽空間與內在秩序。</p>
+                    </div>
+                </div>
+                <div class="carousel-item" data-bs-interval="2000">
+                    <img src="https://picsum.photos/id/19/1200/800" alt="" class="d-block w-100">
+                    <div class="carousel-caption d-none d-md-block text-bg">
+                        <h5>數位的建築：Web & Data</h5>
+                        <p>目前正投身網頁與數據開發。我利用程式碼在虛擬世界中建構系統，擁有將復雜邏輯轉化為優雅介面的硬實力。</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- section 4 三欄排版 -->
+    <section id="sec04" class="bg-info-subtle">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <i class="bi bi-water fs-1 text-primary"></i>
+                    <h3 class="text-dark">居家整聊師</h3>
+                    <p class="text-start text-secondary">
+                        這是最能讓陌生人迅速產生連結的身份。妳可以說：「我擅長處理混亂，透過空間整理幫助人重新找回生活的秩序。」這展現了妳具備解決具體問題、富有同理心且注重邏輯的一面。
+                    </p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="bi bi-wind fs-1 text-primary"></i>
+                    <h3 class="text-dark">網站與數據應用開發</h3>
+                    <p class="text-start text-secondary">
+                        這是妳專業硬實力的展現。妳可以介紹自己是：「目前正投身於網頁與數據開發的轉職者。」這說明了妳不僅能整理物理空間，也能在虛擬世界中建構系統，擁有理性思考與學習新科技的韌性。
+                    </p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="bi bi-fire fs-1 text-primary"></i>
+                    <h3 class="text-dark">子夜書居主人 & 讀書會領袖</h3>
+                    <p class="text-start text-secondary">
+                        這代表了妳的精神底蘊。妳可以說：「我是個熱愛文字的書居主人，致力於推廣獨立書店的聯防與閱讀。」這讓妳的形象從「專業工具人」昇華為「有溫度的文化推動者」，展現妳對社群與知識分享的熱情。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- section 5 圖片靠左貼齊排版-->
+    <section id="Design">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- background-attachment: fixed; background-size: cover; background-position: -300px 100px; height: 600px; -->
+                <div class="col-md-5" style="background-image: url(https://picsum.photos/id/609/1200/1200);"></div>
+                <div class="col-md-7 my-1">
+                    <h1>網站設計作品</h1>
+                    <h1>從邏輯到介面：精選網站專案</h1>
+                    <p>本專案是一個完整的電商平台開發。從使用者研究、UI設計到後端數據整合，我專注於創造無縫的使用體驗，並透過數據洞察提升轉化率。</p>
+                    <a href="#" class="btn btn-outline-info">深入了解</a>
+                    <div class="row mt-5">
+                        <div class="col-md-6">
+                            <h4>居家整理案例</h4>
+                            <h4>結構工作室：讓空間說故事</h4>
+                            <p>精選一個混亂空間的重組案例。透過專業理聊，我不僅整理了物品，更重塑了居住者的生活型態，實現真正的空間平靜。</p>
+                            <a href="#" class="btn btn-outline-info">觀看案例</a>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>讀書會簡述</h4>
+                            <h4>子夜書居：與靈魂對話的場域</h4>
+                            <p>這裡記錄了我們舉辦的精彩讀書會活動。我分享閱讀筆記、書店故事，並致力於讓這裡成為一個能與志同道合者深度對話的文化平台。</p>
+                            <a href="#" class="btn btn-outline-info">加入我們</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- section 6 基本四欄排版 -->
+    <section id="About" class="mt-3">
+        <div class="container">
+            <div class="display-3 text-info-emphasis text-center mt-3">關於我</div>
+            <div class="row">
+                <div class="col-md-6 mt-3">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-water" style="font-size: 6em;"></i>
+                        <div>
+                            <h2 class="text-danger">核心精神 (Philosophy)</h2>
+                            <p>從混亂中梳理秩序。 無論是整理實體的家、撰寫邏輯嚴密的程式碼，或是策劃一場讀書會，我都在尋找那個最簡潔、高效且充滿溫度的「最佳實務」。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-fire" style="font-size: 6em;"></i>
+                        <div>
+                            <h2 class="text-danger">專業維度 (Dimensions)</h2>
+                            <p>跨域實踐者。 專注於前端網頁開發（Vue.js / Node.js）、空間結構重組、以及獨立書店社群的數位轉型與聯防。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-wind" style="font-size: 6em;"></i>
+                        <div>
+                            <h2 class="text-danger">近期目標 (Current Path)</h2>
+                            <p>技術與感性的結合。 目前正致力於開發專為獨立書店設計的去中心化 SaaS 系統，同時持續優化居家整理的結構化流程。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-feather" style="font-size: 6em;"></i>
+                        <div>
+                            <h2 class="text-danger">生活角色 (Life Roles)</h2>
+                            <p>終身學習者。 既是在程式海中航行的碼農，也是陪伴女兒成長的母親，更是深夜與讀書會友交流的愛書人。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- section 7 右邊靠右底圖排版效果 by "Description list alignment" -->
+    <section id="sec07" class="position-relative mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-7 mt-5">
+                    <dl class="row">
+                        <dt class="col-sm-3">核心精神 (Philosophy)</dt>
+                        <dd class="col-sm-9"><b>從混亂中梳理秩序。</b>無論是整理實體的家、撰寫邏輯嚴密的程式碼，或是策劃一場讀書會，我都在尋找那個最簡潔、高效且充滿溫度的「最佳實務」。
+                        </dd>
+
+                        <dt class="col-sm-3">專業維度 (Dimensions)</dt>
+                        <dd class="col-sm-9">
+                            <b>跨域實踐者。</b>專注於前端網頁開發（Vue.js / Node.js）、空間結構重組、以及獨立書店社群的數位轉型與聯防。
+                        </dd>
+
+                        <dt class="col-sm-3">近期目標 (Current Path)</dt>
+                        <dd class="col-sm-9"><b>技術與感性的結合。</b> 目前正致力於開發專為獨立書店設計的去中心化 SaaS 系統，同時持續優化居家整理的結構化流程。</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-end">
+            <div class="bg-cover col-md-5 position-absolute top-0 bottom-0 rounded-end rounded-pill"
+                style="background-image: url(https://picsum.photos/id/683/1200/1200);"></div>
+
+        </div>
+    </section>
+    <!-- section 8 左右區塊排版(地圖嵌入與表單) -->
+    <section id="content" class="bg-light my-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m12!1m8!1m3!1d29120.273606786384!2d120.610123!3d24.1705333!3m2!1i1024!2i768!4f13.1!2m1!1z6IG36KiT5Lit5b-D5Lit5b2w5oqV5YiG572y!5e0!3m2!1szh-TW!2stw!4v1773302775502!5m2!1szh-TW!2stw"
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="col-md-6">
+
+                    <form class="needs-validation" novalidate>
+                        <div class="h2 text-center">需求表單</div>
+                        <div class="mb-3">
+                            <label for="username" class="form-label">姓名：</label>
+                            <input id type="text" class="form-control" required>
+                            <div class="invalid-feedback">請輸入正確的姓名格式</div>
+                            <div class="valid-feedback">姓名格式正確</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tel" class="form-label">電話：</label>
+                            <input type="phone" class="form-control" required>
+                            <div class="invalid-feedback">請輸入正確的電話格式</div>
+                            <div class="valid-feedback">電話格式正確</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email：</label>
+                            <input type="email" class="form-control" required>
+                            <div class="invalid-feedback">請輸入正確的Email格式</div>
+                            <div class="valid-feedback">Email格式正確</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="validation" class="form-label">內容：</label>
+                            <textarea name="" id="" rows="5" cols="30"></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button class="btn btn-success">送出</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <!-- section 9 兩欄貼近邊界排版 -->
+    <section id="sec09">
+        <div class="row">
+            <div class="col-md-6 bg-cover" style="background-image: url(https://picsum.photos/id/17/600/400);">
+                <div class="row p-3">
+                    <div class="col-9 text-white p-5 rounded-5" style="background-color: rgba(0, 0, 0, 0.5);">
+                        <small class="text-bg-danger">免費諮詢</small>
+                        <h3 class="my-3">尋找靈魂的棲息地？</h3>
+                        <p>在子夜書居，我們透過閱讀與讀書會，將分散的感性連結成深度的對話。無論妳是尋求文字的慰藉，還是想參與獨立書店的數位聯防，這裡都有一個專屬於妳的位置，讓閱讀不再是孤島，而是共鳴的起點。
+                        </p>
+                        <a href="#" class="btn btn-outline-danger">了解讀書會</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 bg-cover" style="background-image: url(https://picsum.photos/id/38/600/400);">
+                <div class="row p-3">
+                    <div class="col-9 text-white p-5 rounded-5" style="background-color: rgba(0, 0, 0, 0.5);">
+                        <small class="text-bg-danger">馬上預約</small>
+                        <h3 class="my-3">重拾清爽空間</h3>
+                        <p>生活不該被雜物佔據。身為專業整聊師，我擅長透過「結構化思維」協助妳梳理空間混亂。從物品減量到動線優化，我們不僅整理房間，更是在重整生活秩序，讓家重新成為妳釋放壓力、呼吸自由的容器。
+                        </p>
+                        <a href="#" class="btn btn-outline-danger">預約諮詢</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="bg-light py-3">
+        <div class="container">
+            <nav class="nav small">
+                <a href="#" class="nav-link disabled">@copyright 2026</a>
+                <a href="#" class="nav-link">居家整理</a>
+                <a href="#" class="nav-link">讀書會</a>
+                <a href="#" class="nav-link">網站設計</a>
+            </nav>
+        </div>
+        <!-- <p style="height: 100px;"></p> -->
+    </footer>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+    (() => {
+        'use strict'
+
+        // Fetch all the forms we want to apply custom Bootstrap validation styles to
+        const forms = document.querySelectorAll('.needs-validation')
+
+        // Loop over them and prevent submission
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>
+
+</html>

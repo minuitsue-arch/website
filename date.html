@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-hant-tw">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>114-2 大數據班 前端 學習紀錄</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        .calendar-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            background: #fff;
+        }
+
+        .calendar-title {
+            color: #336699;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px 0 5px;
+            font-size: 1.1rem;
+        }
+
+        .table-calendar {
+            width: 100% !important;
+            /* 強制表格撐滿父元素，但不超過它 */
+            table-layout: fixed;
+            /* 讓每一欄（星期日到六）平均分配寬度 */
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .table-calendar th {
+            color: #999;
+            font-weight: 500;
+            border: none;
+        }
+
+        .table-calendar td {
+            border: none;
+            padding: 5px 2px;
+            width: 14%;
+        }
+
+        /* 標註有資料夾的日期 */
+        .has-project {
+            background-color: #336699;
+            color: white !important;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            display: block;
+        }
+
+        .has-project:hover {
+            background-color: #b48236;
+            color: white;
+        }
+
+        .other-day {
+            background-color: lightcoral;
+            color: white !important;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* 隱藏 Chrome, Safari, Edge 的滾軸 */
+        .your-element-class::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 隱藏 Firefox 的滾軸 */
+        .your-element-class {
+            scrollbar-width: none;
+            /* 隱藏 IE/Edge 的舊版語法 */
+            -ms-overflow-style: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h4 class="mt-3 mb-3 border-bottom pb-2">前端學習紀錄檔案</h4>
+        <span class="text-secondary" style="font-size: small;">*完整連結請點擊Studylog！滑至日期可看當日授課內容</span>
+            <!-- 114年 -->
+            <div class="row row-cols-1 row-cols-md-3 g-2">
+                <!-- 2025/10 -->
+                <div class="col">
+                    <div class="card h-100 calendar-card">
+                        <div class="calendar-title">2025 / 10</div>
+                        <div class="card-body px-1">
+                            <table class="table table-calendar">
+                                <thead>
+                                    <tr>
+                                        <th>日</th>
+                                        <th>一</th>
+                                        <th>二</th>
+                                        <th>三</th>
+                                        <th>四</th>
+                                        <th>五</th>
+                                        <th>六</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td>30</td>
+                                        <td>1</td>
+                                        <td><a href="#" class="has-project" target="_self" title="Hello! HTML5!">2</a>
+                                        </td>
+                                        <td>3</td>
+                                        <td>4</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>6</td>
+                                        <td>7</td>
+                                        <td>8</td>
+                                        <td><a href="#" class="has-project" target="_self" title="基本語法&表格">9</a>
+                                        </td>
+                                        <td>10</td>
+                                        <td>11</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td>13</td>
+                                        <td>14</td>
+                                        <td>15</td>
+                                        <td><a href="#" class="has-project" target="_self" title="Hello! CSS3!">16</a>
+                                        </td>
+                                        <td>17</td>
+                                        <td>18</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td>20</td>
+                                        <td>21</td>
+                                        <td>22</td>
+                                        <td><a href="#" class="has-project" target="_self" title="進階語法練習">23</a>
+                                        </td>
+                                        <td>24</td>
+                                        <td>25</td>
+                                    </tr>
+                                    <tr>
+                                        <td>26</td>
+                                        <td>27</td>
+                                        <td>28</td>
+                                        <td>29</td>
+                                        <td><a href="#" class="has-project" target="_self" title="字型練習">30</a>
+                                        </td>
+                                        <td>31</td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2025/11 -->
+                <div class="col">
+                    <div class="card h-100 calendar-card">
+                        <div class="calendar-title">2025 / 11</div>
+                        <div class="card-body px-1">
+                            <table class="table table-calendar">
+                                <thead>
+                                    <tr>
+                                        <th>日</th>
+                                        <th>一</th>
+                                        <th>二</th>
+                                        <th>三</th>
+                                        <th>四</th>
+                                        <th>五</th>
+                                        <th>六</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td>4</td>
+                                        <td>5</td>
+                                        <td><a href="#" class="has-project" target="_self" title="CSS 佈局控制與渲染原理">6</a>
+                                        </td>
+                                        <td>7</td>
+                                        <td>8</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>10</td>
+                                        <td>11</td>
+                                        <td>12</td>
+                                        <td><a href="#" class="has-project" target="_self" title="CSS 空間定位與動態特效實務">13</a>
+                                        </td>
+                                        <td>14</td>
+                                        <td>15</td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td>17</td>
+                                        <td>18</td>
+                                        <td>19</td>
+                                        <td><a href="#" class="has-project" target="_self" title="基礎排版 Flex/Float">20</td>
+                                        <td>21</td>
+                                        <td>22</td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td>24</td>
+                                        <td>25</td>
+                                        <td>26</td>
+                                        <td><a href="#" class="has-project" target="_self" title="作業：web02">27</td>
+                                        <td>28</td>
+                                        <td>29</td>
+                                    </tr>
+                                    <tr>
+                                        <td>30</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2025/12 -->
+                <div class="col">
+                    <div class="card h-100 calendar-card">
+                        <div class="calendar-title">2025 / 12</div>
+                        <div class="card-body px-1">
+                            <table class="table table-calendar">
+                                <thead>
+                                    <tr>
+                                        <th>日</th>
+                                        <th>一</th>
+                                        <th>二</th>
+                                        <th>三</th>
+                                        <th>四</th>
+                                        <th>五</th>
+                                        <th>六</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td><a class="other-day" target="_self" title="請假｜web02+SCSS">4</td>
+                                        <td>5</td>
+                                        <td>6</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>8</td>
+                                        <td>9</td>
+                                        <td>10</td>
+                                        <td><a href="#" class="has-project" target="_self" title="web03｜一頁式網頁練習">11</td>
+                                        <td>12</td>
+                                        <td>13</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td>15</td>
+                                        <td>16</td>
+                                        <td>17</td>
+                                        <td><a href="#" class="has-project" target="_self" title="作業：web03">18</td>
+                                        <td>19</td>
+                                        <td>20</td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td>22</td>
+                                        <td>23</td>
+                                        <td>24</td>
+                                        <td><a class="other-day" target="_self" title="行憲紀念日休假">25</td>
+                                        <td>26</td>
+                                        <td>27</td>
+                                    </tr>
+                                    <tr>
+                                        <td>28</td>
+                                        <td>29</td>
+                                        <td>30</td>
+                                        <td>31</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 115年 -->
+            <div class="row row-cols-1 row-cols-md-3 g-2 mt-1">
+                <!-- 2026/1 -->
+                <div class="col">
+                    <div class="card h-100 calendar-card">
+                        <div class="calendar-title">2026 / 01</div>
+                        <div class="card-body px-1">
+                            <table class="table table-calendar">
+                                <thead>
+                                    <tr>
+                                        <th>日</th>
+                                        <th>一</th>
+                                        <th>二</th>
+                                        <th>三</th>
+                                        <th>四</th>
+                                        <th>五</th>
+                                        <th>六</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td><a class="other-day" target="_self" title="元旦休假">1</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>5</td>
+                                        <td>6</td>
+                                        <td>7</td>
+                                        <td><a href="#" class="has-project" target="_self" title="git、github練習">8</td>
+                                        <td>9</td>
+                                        <td>10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td>12</td>
+                                        <td>13</td>
+                                        <td>14</td>
+                                        <td><a href="#" class="has-project" target="_self" title="基礎引入：CDN 加載與基本 Typography">15</a>
+                                        </td>
+                                        <td><a href="#" class="has-project" target="_self" title="網格與元件：Tables、Images 與 Grid 系統">16</td>
+                                        <td>17</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td>19</td>
+                                        <td>20</td>
+                                        <td>21</td>
+                                        <td><a href="#" class="has-project" target="_self" title="佈局進階：Flex 彈性佈局與 Utility 工具">22</a>
+                                        </td>
+                                        <td>23</td>
+                                        <td>24</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>26</td>
+                                        <td><a href="#" class="has-project" target="_self" title="數據與時序：時間軸＆資料庫串連-實務習作">27</td>
+                                        <td><a href="#" class="has-project" target="_self" title="邊框與定位">28</td>
+                                        <td>29</td>
+                                        <td>30</td>
+                                        <td>31</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2026/2 -->
+                <div class="col">
+                    <div class="card h-100 calendar-card">
+                        <div class="calendar-title">2026 / 02</div>
+                        <div class="card-body px-1">
+                            <table class="table table-calendar">
+                                <thead>
+                                    <tr>
+                                        <th>日</th>
+                                        <th>一</th>
+                                        <th>二</th>
+                                        <th>三</th>
+                                        <th>四</th>
+                                        <th>五</th>
+                                        <th>六</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td>4</td>
+                                        <td><a href="#" class="has-project" target="_self" title="表單 Form">5</a>
+                                        </td>
+                                        <td>6</td>
+                                        <td>7</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>9</td>
+                                        <td>10</td>
+                                        <td>11</td>
+                                        <td><a href="#" class="has-project" target="_self" title="元件 Components">12</td>
+                                        <td>13</td>
+                                        <td>14</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>16</td>
+                                        <td>17</td>
+                                        <td>18</td>
+                                        <td><a class="other-day" target="_self" title="春節休假">19</td>
+                                        <td>20</td>
+                                        <td>21</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>23</td>
+                                        <td>24</td>
+                                        <td>25</td>
+                                        <td><a href="#" class="has-project" target="_self" title="Blog版型練習">26</a></td>
+                                        <td>27</td>
+                                        <td>28</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2026/3 -->
+                <div class="col">
+                    <div class="card h-100 calendar-card">
+                        <div class="calendar-title">2026 / 03</div>
+                        <div class="card-body px-1">
+                            <table class="table table-calendar">
+                                <thead>
+                                    <tr>
+                                        <th>日</th>
+                                        <th>一</th>
+                                        <th>二</th>
+                                        <th>三</th>
+                                        <th>四</th>
+                                        <th>五</th>
+                                        <th>六</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td>4</td>
+                                        <td><a href="#" class="has-project" target="_self" title="Blog版型練習">5</td>
+                                        <td>6</td>
+                                        <td>7</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>9</td>
+                                        <td>10</td>
+                                        <td>11</td>
+                                        <td><a href="#" class="has-project" target="_self" title="SPA個人形象網站">12</a></td>
+                                        <td>13</td>
+                                        <td>14</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>16</td>
+                                        <td>17</td>
+                                        <td>18</td>
+                                        <td><a href="#" class="has-project" target="_self" title="The Last Class!">19
+                                        </td>
+                                        <td>20</td>
+                                        <td>21</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>23</td>
+                                        <td>24</td>
+                                        <td class="text-light">25</td>
+                                        <td class="text-light">26</td>
+                                        <td class="text-light">27</td>
+                                        <td class="text-light">28</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-light">29</td>
+                                        <td class="text-light">30</td>
+                                        <td class="text-light">31</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</html>

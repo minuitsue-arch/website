@@ -1,0 +1,482 @@
+<style>
+    :root {
+        --bs-font-main: "微軟正黑體", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+        --sidebar-width: 280px;
+        --primary-color: #4a90e2;
+        --dark-bg: #2c3e50;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        height: 100vh;
+        font-family: var(--bs-font-main);
+        color: #333;
+        overflow: hidden;
+    }
+
+    /* --- 側邊欄佈局 --- */
+    .sidebar {
+        width: var(--sidebar-width);
+        flex-shrink: 0;
+        background: var(--dark-bg);
+        color: white;
+        overflow-y: auto;
+        padding: 20px 15px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar h2 {
+        font-size: 1.1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 15px;
+        margin-top: 0;
+    }
+
+    /* --- 摺疊選單核心邏輯 --- */
+    .category-group {
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* 摺疊標題按鈕 */
+    .category-link {
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 4px;
+        color: #4a90e2;
+        /* 統一標題顏色 */
+        font-size: 0.85rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: background 0.3s;
+    }
+
+    .category-link:hover {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* 箭頭指示器 */
+    .category-link::after {
+        content: '▼';
+        font-size: 0.7rem;
+        transition: transform 0.3s ease;
+        color: #95a5a6;
+    }
+
+    .category-group.open .category-link::after {
+        transform: rotate(180deg);
+    }
+
+    /* 摺疊內容容器 */
+    .collapse-content {
+        max-height: 0;
+        overflow: hidden;
+        /* 使用平滑的 cubic-bezier 讓動畫更高級 */
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    .category-group.open .collapse-content {
+        max-height: 2000px;
+        /* 確保內容多時也能完全展開 */
+    }
+
+    /* 內容標題 (日期) */
+    .category-title {
+        margin: 15px 0 5px 10px;
+        display: block;
+        color: #95a5a6;
+        font-size: 0.75rem;
+        font-weight: bold;
+        border-left: 2px solid var(--primary-color);
+        padding-left: 8px;
+    }
+
+    .category-t {
+        margin: 15px 0 5px 10px;
+        display: block;
+        color: white;
+        font-size: 0.75rem;
+        border-left: 2px dotted #bdc3c7;
+        padding-left: 8px;
+    }
+
+    /* --- 側邊欄連結列表 --- */
+    .sidebar dd {
+        margin: 0;
+    }
+
+    /* .sidebar a {
+        display: block;
+        color: #bdc3c7;
+        padding: 8px 20px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        border-left: 3px solid transparent;
+        transition: all 0.2s ease;
+    } */
+    .sidebar a {
+        display: block;
+        color: #ecf0f1;
+        padding: 3px 5px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar a:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.05);
+        border-left-color: var(--primary-color);
+    }
+
+    .sidebar a.active {
+        background: var(--primary-color);
+        color: white;
+        font-weight: bold;
+    }
+
+    /* .sidebar a.active {
+        color: white;
+        background: var(--primary-color);
+        border-left-color: #fff;
+        font-weight: bold;
+    } */
+
+    /* --- 右側展示區 --- */
+    .main-view {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        background: #f0f2f5;
+    }
+
+    .top-bar {
+        background: #fff;
+        height: 60px;
+        padding: 0 25px;
+        border-bottom: 1px solid #ddd;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    iframe {
+        width: 100%;
+        flex-grow: 1;
+        border: none;
+        background: #fff;
+    }
+
+    /* 滾動條美化 */
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+    }
+</style>
+
+<div class="sidebar">
+    <h2>Minuit Sue's Coding Lab</h2>
+
+    <h5 style="color: #95a5a6;">114年 frontend</h5>
+    <div class="category-group">
+        <div class="category-link" onclick="toggleGroup(this)">
+            10月
+        </div>
+        <div class="collapse-content">
+            <dt class="category-title">10/02</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251002ex/1002ex.html" target="view">1002ex｜Hello!
+                    HTML5!</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251002ex/1002ex0.html"
+                    target="view">1002ex0｜無響應式語法</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251002ex/1002ex1.html"
+                    target="view">1002ex1｜有響應式語法</a>
+            </dd>
+
+            <dt class="category-title">10/09</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251009ex/1009ex.html"
+                    target="view">1009ex｜基本語法練習</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251009ex/1009exTable.html"
+                    target="view">1009exTable｜基本表格練習</a></dd>
+
+            <dt class="category-title">10/16</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251016ex/1016ex.html" target="view">1016ex｜Hello!
+                    CSS3!</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251016ex/1016exCss.html"
+                    target="view">1016exCss｜基本語法練習</a>
+            </dd>
+
+            <dt class="category-title">10/23</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251023ex/1023ex.html"
+                    target="view">1023ex｜進階語法練習</a>
+            </dd>
+
+            <dt class="category-title">10/30</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251030ex/1030ex.html" target="view">1030ex｜字型練習</a>
+            </dd>
+        </div>
+    </div>
+    <div class="category-group">
+        <div class="category-link" onclick="toggleGroup(this)">
+            11月
+        </div>
+        <div class="collapse-content">
+            <dt class="category-title">11/06</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251106ex/1106ex1.html"
+                    target="view">1106ex1｜2.5.3浮動元素：float</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251106ex/1106ex2.html"
+                    target="view">1106ex2｜2.3.13垂直對齊：vertical-align</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251106ex/1106ex3.html"
+                    target="view">1106ex3｜2.6.1選擇器應用</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251106ex/1106ex4.html"
+                    target="view">1106ex4｜display／visibility</a>
+            </dd>
+
+            <dt class="category-title">11/13</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251113ex/1113ex1.html"
+                    target="view">1113ex1｜定位練習</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251113ex/1113ex2.html"
+                    target="view">1113ex2｜表格指定子元素練習</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251113ex/1113ex3.html" target="view">1113ex3｜vh、vw
+                    viewport</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251113ex/1113ex4.html"
+                    target="view">1113ex4｜transform 變形</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251113ex/1113ex5.html"
+                    target="view">1113ex5｜transition【轉換】</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251113ex/1113ex6.html"
+                    target="view">1113ex6｜animation【動畫】</a>
+            </dd>
+
+            <dt class="category-title">11/20｜2025 基礎排版 (Flex / Float)</dt>
+            <p class="category-t">Flex 容器觀念</p>
+            <dl>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/2col/2col.html"
+                        target="view">flex/2col</a></dd>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/3col/3col-1.html"
+                        target="view">flex/3col-1</a></dd>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/3col/3col-2.html"
+                        target="view">flex/3col-2</a></dd>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/box/box.html"
+                        target="view">flex/box</a></dd>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/flexbox/flex-item.html"
+                        target="view">flex/flex-item</a></dd>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/flexbox/flex-container.html"
+                        target="view">flex/flex-container</a></dd>
+            </dl>
+
+            <p class="category-t">傳統 Float 排版</p>
+            <dl>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/float-2col/2col.html"
+                        target="view">float/2col</a></dd>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/float-3col/3col-1.html"
+                        target="view">float/3col-1</a></dd>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/float-3col/3col-2.html"
+                        target="view">float/3col-2</a></dd>
+                <dd><a href="https://minuitsue-arch.github.io/Thousday/20251120exF&F/float-box/box.html"
+                        target="view">float/box</a></dd>
+            </dl>
+
+            <dt class="category-title">11/27｜作業：web02</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251127web02/index.html"
+                    target="view">web02/index</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251127web02/agriculture.html"
+                    target="view">web02/agriculture</a></dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251127web02/author.html"
+                    target="view">web02/author</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251127web02/economy.html"
+                    target="view">web02/economy</a></dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251127web02/industralization.html"
+                    target="view">web02/industralization</a></dd>
+        </div>
+    </div>
+    <div class="category-group">
+        <div class="category-link" onclick="toggleGroup(this)">
+            12月
+        </div>
+        <div class="collapse-content">
+            <dt class="category-title">12/04</dt>
+            <p class="category-t">請假: web02ｘSCSS</p>
+
+            <dt class="category-title">12/11</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251211web03/index-20251211.html"
+                    target="view">web03｜一頁式網頁練習</a></dd>
+
+            <dt class="category-title">12/18｜作業：web03</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251218web03/index.html"
+                    target="view">web03/index</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251218web03/about.html"
+                    target="view">web03/about</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251218web03/contact.html"
+                    target="view">web03/contact</a></dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20251218web03/login.html"
+                    target="view">web03/login</a>
+            </dd>
+
+        </div>
+    </div>
+
+    <h5 style="color: #95a5a6;">115年 bootstrap</h5>
+    <div class="category-group">
+        <div class="category-link" onclick="toggleGroup(this)">
+            01月
+        </div>
+        <div class="collapse-content">
+            <dt class="category-title">01/08</dt>
+            <dd><a href="https://minuitsue-arch.github.io/web0108/" target="view">web0108｜git、github練習</a>
+            </dd>
+
+            <dt class="category-title">01/15</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260115ex/0115ex.html" target="view">0115ex｜Hello! Bootstrap!</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260115ex/0115ex1.html" target="view">0115ex1｜Bootstrap CDN</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260115ex/0115ex2.html" target="view">0115ex2｜Bootstrap 基本語法練習</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260115ex/0115ex3.html" target="view">0115ex3｜文字排版 Typography</a>
+            </dd>
+
+
+            <dt class="category-title">01/16</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260116ex/0116ex4.html" target="view">0116ex4｜圖片排版 Images</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260116ex/0116ex5.html" target="view">0116ex5｜表格排版 Tables</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260116ex/0116ex6.html" target="view">0116ex6｜排版與網格系統運用</a>
+            </dd>
+
+
+            <dt class="category-title">01/22</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260122ex/0122ex7.html" target="view">0122ex7｜Utilities x Flex</a>
+            </dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260122ex/0122ex8-1.html"
+                    target="view">0122ex8-1｜練習一</a></dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260122ex/0122ex8-2.html"
+                    target="view">0122ex8-2｜picture Wall</a></dd>
+
+
+            <dt class="category-title">01/27</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260127ex/0127ex8-3.html"
+                    target="view">0127ex8-3｜timeline 時間軸</a></dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260127ex/0127ex8-4.html"
+                    target="view">0127ex8-4｜練習二</a></dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260127ex/0127ex8plus.html"
+                    target="view">0127ex8plus｜資料庫串連</a></dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260127ex/0127ex8plus2.html"
+                    target="view">0127ex8plus2｜資料庫串連x時間軸</a></dd>
+
+
+            <dt class="category-title">01/28</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260128ex/0128ex9-1.html"
+                    target="view">0128ex9-1｜border 邊框</a></dd>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260128ex/0128ex9-2.html"
+                    target="view">0128ex9-2｜Position 定位</a></dd>
+        </div>
+    </div>
+
+    <div class="category-group">
+        <div class="category-link" onclick="toggleGroup(this)">
+            02~03月
+        </div>
+        <div class="collapse-content">
+            <dt class="category-title">02/05</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260205ex/0205ex10.html" target="view">0205ex10｜表單 Form</a>
+            </dd>
+
+
+            <dt class="category-title">02/12</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260212ex/0212ex11.html" target="view">0212ex11｜元件 Components</a>
+            </dd>
+
+
+            <dt class="category-title">02/26~03/05</dt>
+            <dd><a href="https://minuitsue-arch.github.io/Thousday/20260226exBlog/0226ex12blog.html"
+                    target="view">0226ex12｜blog版型</a></dd>
+
+
+            <dt class="category-title">03/12~03/19</dt>
+            <dd><a href="https://minuitsue-arch.github.io/SPA/"
+                    target="view">0312ex13｜SPA形象網站</a></dd>
+
+        </div>
+    </div>
+</div>
+
+<div class="main-view">
+    <div class="top-bar">
+        <span id="current-title">請選擇左側練習項目</span>
+        <small><a href="./blog.html" style="text-decoration: none;color: #4a90e2;" target="_self">Blog</a> / <a
+                href="./index.html" style="text-decoration: none;color: #4a90e2;" target="_self">Minuit
+                Sue</a></small>
+    </div>
+    <iframe name="view" src="date.html"></iframe>
+</div>
+
+<script>
+    // 摺疊切換：開新的、關舊的
+    function toggleGroup(el) {
+        // 1. 取得當前點擊的月份容器
+        const currentGroup = el.parentElement;
+
+        // 2. 檢查當前點擊的是否已經是開啟狀態
+        const isOpen = currentGroup.classList.contains('open');
+
+        // 3. 找出所有其他的月份容器，並移除它們的 'open' 類別 (這就是「關掉舊的」)
+        document.querySelectorAll('.category-group').forEach(group => {
+            group.classList.remove('open');
+        });
+
+        // 4. 如果原本是關閉的，就把它開啟；如果原本就是開的，點了就會關掉
+        if (!isOpen) {
+            currentGroup.classList.add('open');
+        }
+    }
+
+    // --- 以下「更新標題與選中狀態」的程式碼保持不變 ---
+    const links = document.querySelectorAll('.sidebar a');
+    const titleDisplay = document.getElementById('current-title');
+
+    links.forEach(link => {
+        link.addEventListener('click', function () {
+            if (titleDisplay) {
+                titleDisplay.innerText = "檢視項目：" + this.innerText;
+            }
+            links.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
